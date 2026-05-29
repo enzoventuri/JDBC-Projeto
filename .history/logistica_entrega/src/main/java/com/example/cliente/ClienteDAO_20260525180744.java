@@ -1,0 +1,21 @@
+package com.example.cliente;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import com.example.persistence.ConnectionFactory;
+
+public class ClienteDAO {
+    public void create(Cliente cliente) {
+        String sql = "INSERT INTO cliente (nome, cpf_cnpj, endereco, cidade, estado) VALUES (?, ?, ?, ?, ?);";
+
+        try (Connection conn = ConnectionFactory.connect(); 
+        PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, cliente.getNome());
+            stmt.setString(2, cliente.getCpf_cnpj());
+            stmt.setString(3, sql);
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+    }
+}

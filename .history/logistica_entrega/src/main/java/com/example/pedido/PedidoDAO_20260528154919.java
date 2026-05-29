@@ -1,0 +1,19 @@
+package com.example.pedido;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+
+import com.example.exceptions.CRUDErrorException;
+import com.example.persistence.ConnectionFactory;
+
+public class PedidoDAO {
+    String sql = "INSERT INTO Pedido (cliente_id, data_pedido, volume_m3, peso_kg, status) VALUES (?, ?, ?, ?, ?)";
+
+    public void create(Pedido pedido) {
+        try (Connection conn = ConnectionFactory.connect();
+            PreparedStatement stmt = conn.prepareStatement(sql))
+    } catch (SQLException e) {
+        throw new CRUDErrorException()
+    }
+
+}

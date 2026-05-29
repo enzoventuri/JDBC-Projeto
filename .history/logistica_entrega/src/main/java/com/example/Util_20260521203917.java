@@ -1,0 +1,47 @@
+package com.example;
+
+import java.util.Scanner;
+
+public class Util {
+    private static final Scanner S = new Scanner(System.in);
+
+    public static int lInt() {
+        int num = S.nextInt();
+
+        next();
+
+        return num;
+    }
+
+    public static double lDouble() {
+        double num = S.nextDouble();
+
+        next();
+
+        return num;
+    }
+
+    public static String lString() {
+        String string = S.nextLine();
+
+        return string;
+    }
+
+    public static void cls(int quantityLines) {
+        if (quantityLines <= 0) {
+            return;
+        }
+
+        for (int i = 0; i <= quantityLines; i++) {
+            System.out.println();
+        }
+    }
+
+    public static void cls() {
+        
+    }
+
+    public static void next() {
+        S.nextLine();
+    }
+}

@@ -1,0 +1,11 @@
+package com.example.entrega;
+
+import com.example.persistence.ConnectionFactory;
+
+public class EntregaDAO {
+    public void create(Entrega entrega) {
+        String sql = "INSERT INTO Entrega (pedido_id, motorista_id, data_saida, data_entrega, status) VALUES (?, ?, ?, ?, ?)";
+
+        try (Connection conn = ConnectionFactory con)
+    }
+}

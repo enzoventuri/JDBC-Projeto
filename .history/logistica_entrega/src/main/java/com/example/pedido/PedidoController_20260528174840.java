@@ -1,0 +1,15 @@
+package com.example.pedido;
+
+import com.example.exceptions.InvalidInfoException;
+
+public class PedidoController {
+    public void checkInfo(Pedido pedido) {
+        int idCliente = pedido.getCliente_id();
+        double volume = pedido.getVolume_m3();
+        double peso = pedido.getPeso_kg();
+
+        if (idCliente <= 0) {
+            throw new InvalidInfoException("")
+        }
+    }
+}

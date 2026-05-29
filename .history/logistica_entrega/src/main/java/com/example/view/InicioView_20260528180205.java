@@ -1,0 +1,92 @@
+package com.example.view;
+
+import com.example.cliente.Cliente;
+import com.example.cliente.ClienteController;
+import com.example.enums.StatusPedido;
+import com.example.motorista.Motorista;
+import com.example.motorista.MotoristaController;
+import com.example.pedido.Pedido;
+import com.example.pedido.PedidoController;
+import com.example.util.Util;
+
+public class InicioView {
+    private static final ClienteController clienteController = new ClienteController();
+    private static final MotoristaController motoristaController = new MotoristaController();
+    private static final PedidoController pedidoController = new PedidoController();
+
+    public void inicio() {
+        boolean continuar = true;
+    
+        while (continuar) {
+            System.out.println("1 - Cadastrar Cliente");
+            System.out.println("2 - Cadastrar Motorista");
+            System.out.println("3 - Criar Pedido");
+            System.out.println("4 - Atribuir Pedido a Motorista (Gerar Entrega)");
+            System.out.println("5 - Registrar Evento de Entrega (Histórico)");
+            System.out.println("6 - Atualizar Status da Entrega");
+            System.out.println("7 - Listar Todas as Entregas com Cliente e Motorista");
+            System.out.println("8 - Relatório: Total de Entregas por Motorista");
+            System.out.println("9 - Relatório: Clientes com Maior Volume Entregue");
+            System.out.println("10 - Relatório: Pedidos Pendentes por Estado");
+            System.out.println("11 - Relatório: Entregas Atrasadas por Cidade");
+            System.out.println("12 - Buscar Pedido por CPF/CNPJ do Cliente");
+            System.out.println("13 - Cancelar Pedido");
+            System.out.println("14 - Excluir Entrega");
+            System.out.println("15 - Excluir Cliente");
+            System.out.println("16 - Excluir Motorista");
+            System.out.println("0 - Sair");
+            int opcao = Util.lInt("Selecione uma das opções acima: ");
+
+            switch (opcao) {
+                case 1:
+                    cadastrarCliente();
+                    break;
+                case 2:
+                    cadastrarMotorista();
+                    break;
+                case 3:
+                    registerPedido();
+                    break;
+                default:
+                    System.out.println("Opção inválida! Tente novamente:");
+            }
+        }
+    }
+
+    public void registerPedido() {
+        Util.cls();
+
+        int idCliente = Util.lInt("Digite o ID do Cliente que você deseja cadastrar o Pedido: ");
+        double volume = Util.lDouble("Digite o volume do Pedido (m^3): ");
+        double peso = Util.lDouble("Digite o peso do Pedido em KG: ");
+
+        Pedido pedido = new Pedido(idCliente, null, volume, peso, StatusPedido.PENDENTE);
+        pedidoController.create(pedido);
+    }
+
+    public void cadastrarMotorista() {
+        
+        String nome = Util.lString("Digite o seu nome: ");
+        String cnh = Util.lString("Digite o CNH: ");
+        String veiculo = Util.lString("Digite o veículo: ");
+        String cidade_base = Util.lString("Digite a cidade base: ");
+
+        Motorista motorista = new Motorista(nome, cnh, veiculo, cidade_base);
+
+        motoristaController.create(motorista);
+        System.out.println("Motorista cadastrado com sucesso!");
+    }
+
+    public void cadastrarCliente() {
+        String nome = Util.lString("Digite o seu nome: ");
+        String cpf_cnpj = Util.lString("Digite o seu CPF/CNPJ: ");
+        String endereco = Util.lString("Digite o seu endereço de casa: ");
+        String cidade = Util.lString("Digite a cidade da sua moradia: ");
+        String estado = Util.lString("Digite o Estado: ");
+
+        Cliente cliente = new Cliente(nome, cpf_cnpj, endereco, cidade, estado);
+        
+        clienteController.create(cliente);
+        System.out.println("Cliente cadastrado com sucesso!");
+    }
+}

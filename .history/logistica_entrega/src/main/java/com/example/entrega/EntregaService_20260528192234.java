@@ -1,0 +1,17 @@
+package com.example.entrega;
+
+public class EntregaService {
+    private final EntregaDAO entregaDAO = new EntregaDAO();
+
+    public void assignMotorista(Entrega entrega) {
+        entregaDAO.create(entrega);
+    }
+
+    public void findById(int id) {
+        entregaDAO.findById(id);
+    }
+
+    public void alterStatus(int id) {
+        entregaDAO.alterStatus(id, id);
+    }
+}

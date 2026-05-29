@@ -1,0 +1,31 @@
+package com.example.pedido;
+
+import com.example.exceptions.InvalidInfoException;
+
+public class PedidoController {
+    private final PedidoService pedidoService = new PedidoService();
+
+    public void checkInfo(Pedido pedido) {
+        int idCliente = pedido.getCliente_id();
+        double volume = pedido.getVolume_m3();
+        double peso = pedido.getPeso_kg();
+
+        if (idCliente <= 0) {
+            throw new InvalidInfoException("ID do Cliente inválido!");
+        }
+
+        if (volume <= 0) {
+            throw new InvalidInfoException("Volume do Pedido inválido!");
+        }
+        
+        if (peso <= 0) {
+            throw new InvalidInfoException("Peso do Pedido inválido!");
+        }
+    }
+
+    public void create(Pedido pedido) {
+        checkInfo(pedido);
+
+        pedidoService.create(pedido);
+    }
+}

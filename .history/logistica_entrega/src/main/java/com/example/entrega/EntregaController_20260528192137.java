@@ -1,0 +1,39 @@
+package com.example.entrega;
+
+import com.example.exceptions.InvalidInfoException;
+
+public class EntregaController {
+    private final EntregaService entregaService = new EntregaService();
+
+    public void checkInfo(Entrega entrega) {
+        if (entrega.getPedido_id() < 0) {
+            throw new InvalidInfoException("ID do Pedido inválido!");
+        }
+
+        if (entrega.getMotorista_id() < 0) {
+            throw new InvalidInfoException("ID do Motorista inválido!");
+        }
+    }
+
+    public void assignMotorista(Entrega entrega) {
+        checkInfo(entrega);
+
+        entregaService.assignMotorista(entrega);
+    }
+
+    public void findById(int id) {
+        if (id < 0) {
+            throw new InvalidInfoException("ID da Entrega inválida!");
+        }
+
+        entregaService.findById(id);
+    }
+
+    public void updateStatus(int status) {
+        if (status < 1 || status > 3) {
+            throw new InvalidInfoException("Status digit")
+        }
+
+        entregaService.updateStatus(status);
+    }
+}

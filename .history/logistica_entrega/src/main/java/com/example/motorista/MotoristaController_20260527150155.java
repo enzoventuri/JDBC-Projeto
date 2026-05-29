@@ -1,0 +1,21 @@
+package com.example.motorista;
+
+import com.example.exceptions.InvalidInfoException;
+
+public class MotoristaController {
+    public void checkInfo(Motorista motorista) {
+        String nome = motorista.getNome();
+        String veiculo = motorista.getVeiculo();
+        String cnh = motorista.getCnh();
+        String cidade_base = motorista.getCidade_base();
+        
+        if (nome == null || nome.isBlank() ||) {
+            throw new InvalidInfoException("Cidade inválida!")
+        }
+    }
+
+    public void create(Motorista motorista) {  
+        checkInfo(motorista);
+    }
+
+}

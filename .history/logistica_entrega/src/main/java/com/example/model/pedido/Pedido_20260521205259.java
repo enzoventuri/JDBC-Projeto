@@ -1,0 +1,9 @@
+package com.example.model.pedido;
+
+import java.time.LocalDateTime;
+
+public class Pedido {
+    private int id;
+    private int cliente_id;
+    private LocalDateTime 
+}

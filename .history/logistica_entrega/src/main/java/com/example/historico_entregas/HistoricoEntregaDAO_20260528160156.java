@@ -1,0 +1,13 @@
+package com.example.historico_entregas;
+
+import java.sql.Connection;
+
+import com.example.persistence.ConnectionFactory;
+
+public class HistoricoEntregaDAO {
+    public void registerEvent(HistoricoEntregas historicoEntregas) {
+        String sql = "INSERT INTO HistoricoEntrega (entrega_id, data_evento, descricao) VALUES (?, ?, ?)";
+
+        try (Connection conn = ConnectionFactory.connect())
+    }
+}

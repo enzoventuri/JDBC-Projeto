@@ -1,0 +1,16 @@
+package com.example;
+
+import java.io.InputStream;
+import java.util.Properties;
+
+public class ConnectionFactory {
+    public static void connect() {
+        Properties properties = new Properties();
+
+        try (InputStream inputStream = ConnectionFactory.class.) {
+            
+        } catch (Exception e) {
+            // TODO: handle exception
+        }
+    }
+}

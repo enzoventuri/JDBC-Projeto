@@ -1,0 +1,21 @@
+package com.example.cliente;
+
+import com.example.exceptions.InvalidInfoException;
+
+public class ClienteController {
+    public void checkInfo(Cliente cliente) {
+        String nome = cliente.getNome();
+        String cidade = cliente.getCidade();
+        String estado = cliente.getEstado();
+        String endereco = cliente.getEndereco();
+        String cpf_cnpj = cliente.getCpf_cnpj();
+
+        if (nome == null || nome.isBlank() || nome.length() < 3) {
+            throw new InvalidInfoException(cpf_cnpj)
+        }
+    }
+
+    public void create() {
+
+    }
+}

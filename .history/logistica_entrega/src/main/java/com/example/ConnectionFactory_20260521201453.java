@@ -1,0 +1,16 @@
+package com.example;
+
+import java.io.InputStream;
+import java.util.Properties;
+
+public class ConnectionFactory {
+    public static void connect() {
+        Properties properties = new Properties();
+
+        try (InputStream inputStream = ConnectionFactory.class.getClassLoader().getResourceAsStream("application.properties")) {
+            properties.load(inputStream);
+        } catch (Exception e) {
+            throw new RuntimeException("Erro ao adquirir as propriedades do BD: " + e.printStackTrace(););
+        }
+    }
+}
