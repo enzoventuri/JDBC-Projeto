@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.exceptions.CRUDErrorException;
 import com.example.persistence.ConnectionFactory;
 
 public class ClienteDAO {
@@ -29,7 +30,7 @@ public class ClienteDAO {
     }
 
     public List<Cliente> findAll() {
-        String sql = "SELECT * FROM clientes;";
+        String sql = "SELECT * FROM Cliente";
 
         try (Connection conn = ConnectionFactory.connect(); 
     PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -38,7 +39,7 @@ public class ClienteDAO {
             List<Cliente> clientes = new ArrayList<>();
 
             while (rs.next()) {
-                Cliente cliente = new Cliente(rs.getString("nome"), rs.getString("cpf_cnpj"), 
+                Cliente cliente = new Cliente(rs.getInt("id"), rs.getString("nome"), rs.getString("cpf_cnpj"), 
                 rs.getString("endereco"), rs.getString("cidade"), rs.getString("estado"));
 
                 clientes.add(cliente);
@@ -46,10 +47,21 @@ public class ClienteDAO {
 
             return clientes;
         } catch (Exception e) {
-            throw new RuntimeException();
+            throw new CRUDErrorException("Erro ao procurar por todos CLIENTES: " + e.getMessage());
         }
     }
 
-    
+    public void deleteClient(int id) {
+        String sql = "DELETE FROM Cliente WHERE id = ?";
+
+        try (Connection conn = ConnectionFactory.connect();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+
+            stmt.executeUpdate();
+        } catch (Exception e) {
+            throw new CRUDErrorException("Erro ao excluir CLIENTE: " + e.getMessage());
+        }
+    }
 
 }

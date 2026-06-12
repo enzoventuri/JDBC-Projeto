@@ -38,4 +38,20 @@ public class PedidoController {
     public List<Pedido> pedidosPendingByState() {
         return pedidoService.pedidosPendingByState();
     }
+
+    public List<PedidoListDTO> findPedidoByCpfCnpj(String cpf_cnpj) {
+        return pedidoService.findPedidoByCpfCnpj(cpf_cnpj);
+    }
+
+    public void cancelPedido(int id) {
+        if (id <= 0) {
+            throw new InvalidInfoException("ID do PEDIDO inválido!");
+        }
+
+        pedidoService.cancelPedido(id);
+    }
+
+    public List<Pedido> findAllPedidos() {
+        return pedidoService.findAllPedidos();
+    }
 }

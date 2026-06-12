@@ -5,8 +5,16 @@ import java.util.List;
 public class EntregaService {
     private final EntregaDAO entregaDAO = new EntregaDAO();
 
-    public void assignMotorista(Entrega entrega) {
+    public boolean assignMotorista(Entrega entrega) {
+        boolean hasMotorista = entregaDAO.hasMotorista(entrega.getMotorista_id());
+
+        if (hasMotorista) {
+            return true;
+        }
+
         entregaDAO.create(entrega);
+
+        return false;
     }
 
     public void findById(int id) {
@@ -24,4 +32,17 @@ public class EntregaService {
     public List<EntregaListDTO> amountDeliveriesByMotorista() {
         return entregaDAO.amountDeliveriesByMotorista();
     }
+
+    List<EntregaListDTO> entregasAtrasadasCidade() {
+        return entregaDAO.entregasAtrasadasCidade();
+    }
+
+    public void deleteEntrega(int id) {
+        entregaDAO.deleteEntrega(id);
+    }
+
+    public List<Entrega> findAllEntregas() {
+        return entregaDAO.findAllEntregas();
+    }
+
 }

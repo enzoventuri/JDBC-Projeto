@@ -14,6 +14,7 @@ public class EntregaListDTO {
     private String motoristaVeiculo;
 
     private int countDeliveries;
+    private int motorista_id;
     
     public EntregaListDTO(int entrega_id, String statusEntrega, LocalDateTime data_saida, String nomeCliente,
             String cidadeCliente, String motoristaNome, String motoristaVeiculo) {
@@ -26,12 +27,18 @@ public class EntregaListDTO {
         this.motoristaVeiculo = motoristaVeiculo;
     }
 
+    public EntregaListDTO(int entrega_id, String cidadeCliente, String statusEntrega) {
+        this.entrega_id = entrega_id;
+        this.statusEntrega = statusEntrega;
+        this.cidadeCliente = cidadeCliente;
+    }
 
-    public EntregaListDTO(String motoristaNome, int count) {
+    public EntregaListDTO(int motorista_id, String motoristaNome, int count) {
+        this.motorista_id = motorista_id;
         this.motoristaNome = motoristaNome;
         this.countDeliveries = count;
     }
-
+    
     public int getEntrega_id() {
         return entrega_id;
     }
@@ -65,5 +72,8 @@ public class EntregaListDTO {
         return countDeliveries;
     }
 
-    
+    public int getMotorista_id() {
+        return motorista_id;
+    }
+
 }

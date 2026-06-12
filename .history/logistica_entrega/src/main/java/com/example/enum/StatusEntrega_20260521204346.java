@@ -1,7 +1,0 @@
-package com.example.enum;
-
-public enum StatusEntrega {
-    PENDENTE(1, "A entrega está pendente..."),
-
-
-}

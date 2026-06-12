@@ -76,7 +76,7 @@ public class PedidoDAO {
                 double peso_kg = rs.getDouble("peso_kg");
                 StatusPedido status = StatusPedido.valueOf(rs.getString("status")); 
 
-                Pedido pedido = new Pedido(cliente_id, data_pedido, volume_m3, peso_kg, status);
+                Pedido pedido = new Pedido(id, cliente_id, data_pedido, volume_m3, peso_kg, status);
 
                 pedidos.add(pedido);
             }
@@ -87,5 +87,82 @@ public class PedidoDAO {
         }
     }
 
+     public List<PedidoListDTO> findPedidoByCpfCnpj(String cpf_cnpj) {
+        String sql = """
+                SELECT 
+                    p.id AS Pedido,
+                    c.nome AS Cliente,
+                    p.data_pedido AS Data_Pedido,
+                    p.volume_m3 AS Volume,
+                    p.peso_kg AS Peso
+                FROM Pedido p
+                JOIN Cliente c ON p.cliente_id = c.id
+                WHERE c.cpf_cnpj = ?;
+                """;
+
+        try (Connection conn = ConnectionFactory.connect();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, cpf_cnpj);
+
+            ResultSet rs = stmt.executeQuery();
+
+            List<PedidoListDTO> pedidos = new ArrayList<>();
+
+            while(rs.next()) {
+                int idPedido = rs.getInt("Pedido");
+                String nomeCliente = rs.getString("Cliente");
+                double volume_m3 = rs.getDouble("Volume");
+                double peso_kg = rs.getDouble("Peso");
+
+                LocalDateTime dataPedido = rs.getObject("Data_Pedido", LocalDateTime.class);
+
+                PedidoListDTO pedidoListDTO = new PedidoListDTO(idPedido, nomeCliente, volume_m3, peso_kg, dataPedido);
+
+                pedidos.add(pedidoListDTO);
+            }
+
+            return pedidos;
+        } catch (Exception e) {
+            throw new CRUDErrorException("Erro ao procurar PEDIDO por CPF/CNPJ do Cliente: " + e.getMessage());
+        }
+    }
+
+    public void cancelPedido(int id) {
+        String sql = "UPDATE Pedido SET status = 'CANCELADO' WHERE id = ?";
+
+        try (Connection conn = ConnectionFactory.connect();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setInt(1, id);
+
+            stmt.executeUpdate();
+        } catch (Exception e) {
+            throw new CRUDErrorException("Erro ao Cancelar PEDIDO: " + e.getMessage());
+        }
+    }
+
+    public List<Pedido> findAllPedidos() {
+        String sql = "SELECT * FROM Pedido";
+
+        try (Connection conn = ConnectionFactory.connect();
+            PreparedStatement stmt = conn.prepareStatement(sql)) {
+            ResultSet rs = stmt.executeQuery();
+
+            List<Pedido> pedidos = new ArrayList<>();
+            
+            while(rs.next()) {
+                LocalDateTime dataPedido = rs.getObject("data_pedido", LocalDateTime.class);
+
+                Pedido pedido = new Pedido(rs.getInt("id"), rs.getInt("cliente_id"), 
+                dataPedido, rs.getDouble("volume_m3"), rs.getDouble("peso_kg"), StatusPedido.valueOf(rs.getString("status")));
+
+                pedidos.add(pedido);
+            }
+
+            return pedidos;
+        } catch (Exception e) {
+            throw new CRUDErrorException("Erro ao procurar por todos PEDIDOS: " + e.getMessage());
+        }
+    }
 
 }

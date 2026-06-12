@@ -1,5 +1,7 @@
 package com.example.cliente;
 
+import java.util.List;
+
 import com.example.exceptions.InvalidInfoException;
 
 public class ClienteController {
@@ -38,4 +40,17 @@ public class ClienteController {
 
         clienteService.create(cliente);
     }
+
+    public void deleteClient(int id) {
+        if (id <= 0) {
+            throw new InvalidInfoException("ID do Cliente inválido!");
+        }
+
+        clienteService.deleteClient(id);
+    }
+
+    public List<Cliente> findAll() {
+        return clienteService.findAll();
+    }
+
 }

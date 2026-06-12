@@ -1,5 +1,7 @@
 package com.example.motorista;
 
+import java.util.List;
+
 import com.example.exceptions.InvalidInfoException;
 
 public class MotoristaController {
@@ -32,6 +34,14 @@ public class MotoristaController {
         checkInfo(motorista);
 
         motoristaService.create(motorista);
+    }
+
+    public void deleteMotorista(int id) {
+        motoristaService.deleteMotorista(id);
+    }
+
+    public List<Motorista> findAllMotoristas() {
+        return motoristaService.findAllMotoristas();
     }
 
 }

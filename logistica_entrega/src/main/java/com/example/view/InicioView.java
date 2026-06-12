@@ -1,6 +1,5 @@
 package com.example.view;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -9,7 +8,6 @@ import com.example.cliente.Cliente;
 import com.example.cliente.ClienteController;
 import com.example.entrega.Entrega;
 import com.example.entrega.EntregaController;
-import com.example.entrega.EntregaDAO;
 import com.example.entrega.EntregaListDTO;
 import com.example.enums.StatusEntrega;
 import com.example.enums.StatusPedido;
@@ -85,15 +83,130 @@ public class InicioView {
                 case 10:
                     pedidosPendingByState();
                     break;
+                case 11:
+                    entregasAtrasadasCidade();
+                    break;
+                case 12:
+                    findPedidoByCpfCnpj();
+                    break;
+                case 13:
+                    cancelPedido();
+                    break;
+                case 14:
+                    deleteEntrega();
+                    break;
+                case 15:
+                    deleteCliente();
+                    break;
+                case 16:
+                    deleteMotorista();
+                    break;
                 case 0:
                     Util.cls();
                     System.out.println("Saindo do sistema...");
                     continuar = false;
                     break;
                 default:
-                    System.out.println("Opção inválida! Tente novamente:");
                     Util.cls();
+                    System.out.println("Opção inválida! Tente novamente:");
             }
+        }
+    }
+
+    public void findAllMotoristas() {
+        List<Motorista> motoristas = motoristaController.findAllMotoristas();
+
+        if (motoristas.isEmpty()) {
+            System.out.println("Não possui motoristas!");
+            return;
+        }
+        
+        System.out.println("MOTORISTAS:");
+
+        for (Motorista motorista : motoristas) {
+            System.out.printf("%nID: %d, Nome: %s, CNH: %s, Veículo: %s, Cidade Base: %s", 
+            motorista.getId(), motorista.getNome(), motorista.getCnh(), motorista.getVeiculo(), motorista.getCidade_base());
+        }
+    }
+
+    public void findAllPedidos() {
+        List<Pedido> pedidos = pedidoController.findAllPedidos();
+
+        if (pedidos.isEmpty()) {
+            System.out.println("Não possui pedidos!");
+            return;
+        }
+        
+        System.out.println("PEDIDOS:");
+
+        for (Pedido pedido : pedidos) {
+            System.out.printf("%nID: %d, ID Cliente: %d, Data Pedido: %s, Volume: %.2f, Peso: %.2f, Status: %s", 
+                pedido.getId(), pedido.getCliente_id(), pedido.getData_pedido(), pedido.getVolume_m3(), 
+                pedido.getPeso_kg(), pedido.getStatusPedido());
+        }
+    }
+
+    public void findAllClientes() {
+        List<Cliente> clientes = clienteController.findAll();
+
+        if (clientes.isEmpty()) {
+            System.out.println("Não possui clientes!");
+            return;
+        }
+        
+        System.out.println("CLIENTES:");
+
+        for (Cliente cliente : clientes) {
+            System.out.printf("%nID: %d, Nome: %s, CPF/CNPJ: %s, Endereço: %s, Cidade: %s, Estado: %s", 
+                cliente.getId(), cliente.getNome(), cliente.getCpf_cnpj(), 
+                cliente.getEndereco(), cliente.getCidade(), cliente.getEstado()
+            );
+        }
+    }
+
+    public void deleteMotorista() {
+        findAllMotoristas();
+        int idMotorista = Util.lInt("Digite o ID da Entrega que deseja deletar: ");
+
+        motoristaController.deleteMotorista(idMotorista);
+        System.out.println("Motorista deletado com sucesso!");
+    }
+
+    public void deleteCliente() {
+        findAllClientes();
+        int idCliente = Util.lInt("Digite o ID da Entrega que deseja deletar: ");
+
+        clienteController.deleteClient(idCliente);
+        System.out.println("Cliente deletado com sucesso!");
+    }
+
+    public void deleteEntrega() {
+        findAllEntregas();
+        int idEntrega = Util.lInt("Digite o ID da Entrega que deseja deletar: ");
+
+        entregaController.deleteEntrega(idEntrega);
+        System.out.println("Entrega deletada com sucesso!");
+    }
+
+    public void cancelPedido() {
+        findAllPedidos();
+        int idPedido = Util.lInt("\n\nDigite o ID do Pedido que deseja cancelar: ");
+
+        pedidoController.cancelPedido(idPedido);
+        System.out.println("Pedido Cancelado com sucesso!");
+    }
+
+    public void findPedidoByCpfCnpj() {
+        String cpf_cnpj = Util.lString("Digite o CPF/CNPJ que deseja procurar pelos pedidos: ");
+
+        List<PedidoListDTO> pedidos = pedidoController.findPedidoByCpfCnpj(cpf_cnpj);
+
+        DateTimeFormatter dateTimeFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        
+        for (PedidoListDTO pedidoListDTO : pedidos) {
+            System.out.printf("%nID: %d, Nome Cliente: %s, Volume: %.2f, Peso: %.2f, Data Pedido: %s", pedidoListDTO.getIdPedido(), 
+            pedidoListDTO.getNomeCliente(), pedidoListDTO.getVolume_m3(), pedidoListDTO.getPeso_kg(), 
+            pedidoListDTO.getData_pedido().format(dateTimeFormatter));
         }
     }
 
@@ -126,11 +239,16 @@ public class InicioView {
     public void amountDeliveriesByMotoristas() {
         List<EntregaListDTO> entregas = entregaController.amountDeliveriesByMotorista();
 
+        if (entregas.isEmpty()) {
+            System.out.println("Não possui Entregas entregues!");
+            return;
+        }
+
         System.out.println("RELATÓRIO: TOTAL DE ENTREGAS POR MOTORISTA");
 
         for (EntregaListDTO entregaListDTO : entregas) {
-            System.out.printf("%nMotorista: %s, Quantidade de Deliveries: %d", 
-                entregaListDTO.getMotoristaNome(), entregaListDTO.getCountDeliveries()
+            System.out.printf("%nID Motorista: %d, Motorista: %s, Quantidade de Deliveries: %d", 
+                entregaListDTO.getMotorista_id(), entregaListDTO.getMotoristaNome(), entregaListDTO.getCountDeliveries()
             );
         }
     }
@@ -138,18 +256,24 @@ public class InicioView {
     public void findAllEntregas() {
         List<EntregaListDTO> entregas = entregaController.findAll();
 
-        System.out.println("ENTREGAS:");
+        if (entregas.isEmpty()) {
+            System.out.println("Não possui Entregas!");
+            return;
+        }
+       
+        System.out.println("ENTREGAS:"); 
 
         for (EntregaListDTO entregaListDTO : entregas) {
             System.out.printf("%nID: %d, Status: %s, Data Saída: %s, Nome Cliente: %s, Cidade: %s, Motorista: %s, Veículo: %s", 
                 entregaListDTO.getEntrega_id(), entregaListDTO.getStatusEntrega(), entregaListDTO.getData_saida(), 
-                entregaListDTO.getNomeCliente(), entregaListDTO.getNomeCliente(), entregaListDTO.getCidadeCliente(),
-                entregaListDTO.getMotoristaNome(), entregaListDTO.getMotoristaVeiculo()
+                entregaListDTO.getNomeCliente(), entregaListDTO.getCidadeCliente(), entregaListDTO.getMotoristaNome(),
+                entregaListDTO.getMotoristaVeiculo()
             );
         }
     }
 
     public void updateStatusEntrega() {
+        findAllEntregas();
         int idEntrega = Util.lInt("Digite o ID da Entrega que deseja modificar o Status: ");
 
         entregaController.findById(idEntrega);
@@ -164,7 +288,9 @@ public class InicioView {
     }
 
     public void registerEventHistory() {
-        int idEntrega = Util.lInt("Digite o ID da Entrega que deseja adicionar um histórico: ");
+        findAllEntregas();
+
+        int idEntrega = Util.lInt("\n\nDigite o ID da Entrega que deseja adicionar um histórico: ");
         LocalDateTime dataEvento = Util.lLocalDT("Digite a Data do Ocorrido do Evento (Formato: dd/MM/yyyy HH:mm:ss): ");
         String descricao = Util.lString("Digite uma descrição ao Evento: ");
 
@@ -175,17 +301,30 @@ public class InicioView {
     }
 
     public void assignPedidoToMotorista() {
-        int idPedido = Util.lInt("Digite o ID do Pedido que deseja atribuir ao Motorista: ");
-        int idMotorista = Util.lInt("Digite o ID do Motorista que deseja atribuir ao pedido: ");
+        findAllPedidos();
+        int idPedido = Util.lInt("\n\nDigite o ID do Pedido que deseja atribuir ao Motorista: ");
 
-        Entrega entrega = new Entrega(idPedido, idMotorista, LocalDateTime.now(), null, StatusEntrega.EM_ROTA);
+        Util.cls();
 
-        entregaController.assignMotorista(entrega);
+        findAllMotoristas();
+        int idMotorista = Util.lInt("\n\nDigite o ID do Motorista que deseja atribuir ao pedido: ");
+
+        LocalDateTime data_entrega = Util.lLocalDT("Digite a data da entrega (dd/MM/yyyy HH:mm:ss): ");
+
+        Entrega entrega = new Entrega(idPedido, idMotorista, LocalDateTime.now(), data_entrega, StatusEntrega.EM_ROTA);
+
+        boolean hasMotorista = entregaController.assignMotorista(entrega);
+
+        if (hasMotorista) {
+            System.out.println("Entrega escolhida já possui motorista!");
+            return;
+        }
 
         System.out.println("Entrega gerada com sucesso!");
     }
 
     public void registerPedido() {
+        findAllClientes();
         int idCliente = Util.lInt("Digite o ID do Cliente que você deseja cadastrar o Pedido: ");
         double volume = Util.lDouble("Digite o volume do Pedido (m^3): ");
         double peso = Util.lDouble("Digite o peso do Pedido em KG: ");
@@ -219,5 +358,21 @@ public class InicioView {
         
         clienteController.create(cliente);
         System.out.println("Cliente cadastrado com sucesso!");
+    }
+
+    public void entregasAtrasadasCidade() {
+        List<EntregaListDTO> entregasAtrasadas = entregaController.entregasAtrasadasCidade();
+
+        System.out.println("ENTREGAS ATRASADAS POR CIDADE:");
+
+        if (entregasAtrasadas.isEmpty()) {
+            System.out.println("Não possui entregas atrasadas!");
+            return;
+        }
+
+        for (EntregaListDTO entregaListDTO : entregasAtrasadas) {
+            System.out.printf("%nID: %d, Cidade: %s, Status: %s", entregaListDTO.getEntrega_id(), 
+            entregaListDTO.getCidadeCliente(), entregaListDTO.getStatusEntrega());
+        }
     }
 }

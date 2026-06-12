@@ -17,16 +17,22 @@ public class EntregaController {
         }
     }
 
-    public void assignMotorista(Entrega entrega) {
-        checkInfo(entrega);
-
-        entregaService.assignMotorista(entrega);
-    }
-
-    public void findById(int id) {
+    public void checkId(int id) {
         if (id < 0) {
             throw new InvalidInfoException("ID da Entrega inválida!");
         }
+    }
+
+    public boolean assignMotorista(Entrega entrega) {
+        checkInfo(entrega);
+
+        boolean hasMotorista = entregaService.assignMotorista(entrega);
+
+        return hasMotorista;
+    }
+
+    public void findById(int id) {
+        checkId(id);
 
         entregaService.findById(id);
     }
@@ -46,4 +52,19 @@ public class EntregaController {
     public List<EntregaListDTO> amountDeliveriesByMotorista() {
         return entregaService.amountDeliveriesByMotorista();
     }
+
+    public List<EntregaListDTO> entregasAtrasadasCidade() {
+        return entregaService.entregasAtrasadasCidade();
+    }
+
+    public void deleteEntrega(int id) {
+        checkId(id);
+
+        entregaService.deleteEntrega(id);
+    }
+
+    public List<Entrega> findAllEntregas() {
+        return entregaService.findAllEntregas();
+    }
+
 }

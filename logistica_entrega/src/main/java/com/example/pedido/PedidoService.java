@@ -16,4 +16,16 @@ public class PedidoService {
     public List<Pedido> pedidosPendingByState() {
         return pedidoDAO.pedidosPendingByState();
     }
+
+    public List<PedidoListDTO> findPedidoByCpfCnpj(String cpf_cnpj) {
+        return pedidoDAO.findPedidoByCpfCnpj(cpf_cnpj);
+    }
+
+    public void cancelPedido(int id) {
+        pedidoDAO.cancelPedido(id);
+    }
+
+    public List<Pedido> findAllPedidos() {
+        return pedidoDAO.findAllPedidos();
+    }
 }
